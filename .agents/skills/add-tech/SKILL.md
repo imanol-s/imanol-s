@@ -17,9 +17,8 @@ Tech tags in project frontmatter are validated against `src/data/techRegistry.ts
 1. Check if the tech already exists in `src/data/techRegistry.ts` (case-insensitive). If it does, report it and stop.
 2. Determine the appropriate entry:
    - `id`: lowercase identifier (e.g., `"docker"`)
-   - `iconPath`: check if an icon exists in `src/icons/catppuccin/` matching the name. If not, omit `iconPath`.
+   - `iconPath`: if `public/icons/catppuccin/<name>.svg` exists, set it as `` `${TECH_ICON_BASE_PATH}/<name>.svg` `` like the other entries; otherwise omit `iconPath`.
    - `displayName`: only needed if it differs from the capitalized id (e.g., `"PostgreSQL"` for id `"postgresql"`)
-   - `category`: optional, infer from context
 3. Add the entry to the `REGISTRY` array in `src/data/techRegistry.ts`.
 4. Ask the user if they want to add this tag to any existing project frontmatter.
 5. If yes, update the project's `tags` array in its `.mdx` file.

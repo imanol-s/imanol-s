@@ -6,7 +6,7 @@
 
 **Replace an overloaded sentinel with a named constant or explicit flag.** When a value such as -1 or an empty string also carries status, split the status out, unless the language lacks optional types and the sentinel is named and documented.
 
-**Add guard clauses or extract before adding a branch to deep nesting.** When a function already nests three or four deep, restructure before adding the branch. Introduce polymorphism only when the same discriminant is switched on in several places or variants are added regularly; a single switch in one place stays a switch. For value-mapping ladders, apply the table rule in section 1.
+**Add guard clauses or extract before adding a branch to deep nesting.** When a function already nests three or four deep, restructure before adding the branch. Introduce polymorphism only when the same discriminant is switched on in several places or variants are added regularly; a single switch in one place stays a switch. For value-mapping ladders, apply the table rule in `.claude/guidance/before-writing.md` ("Choose the representation before the control flow").
 
 **Index arithmetic gets an invariant.** For binary search, partition, two-pointer scans, merging, and windowing, state the loop invariant, and check that initialization establishes it, the body preserves it, and termination implies the result. Prefer the standard-library routine when one exists. When replacing a simple routine with an optimized one, keep the simple version as an oracle and run both on exhaustive small inputs, random inputs, and the edge cases (empty, one element, duplicates, first and last position).
 
